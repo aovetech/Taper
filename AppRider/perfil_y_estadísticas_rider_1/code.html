@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historial de Viajes Rider - Tupper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#0fb847",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-dark": "#1a3322",
+                        "surface-darker": "#142b1d",
+                        "neon-accent": "#ccff00",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }.map-pattern {
+            background-color: #1a3322;
+            background-image: radial-gradient(#13ec5b 1px, transparent 1px), radial-gradient(#13ec5b 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.1;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen antialiased selection:bg-primary selection:text-background-dark overflow-hidden flex flex-col items-center justify-center">
+<div class="w-full max-w-md h-full min-h-screen relative flex flex-col bg-background-light dark:bg-background-dark shadow-2xl overflow-y-auto hide-scrollbar">
+<header class="pt-12 pb-4 px-6 flex flex-col relative z-10 bg-background-dark sticky top-0 border-b border-white/5">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-2xl font-bold tracking-tight text-white">Historial de Viajes</h1>
+<div class="w-8 h-8 rounded-full bg-surface-dark flex items-center justify-center border border-white/10">
+<span class="material-icons text-gray-400 text-sm">filter_list</span>
+</div>
+</div>
+<div class="flex p-1 bg-surface-darker rounded-xl border border-white/5">
+<button class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-surface-dark text-white shadow-sm transition-all border border-white/5">
+                Semana actual
+            </button>
+<button class="flex-1 py-2 px-3 rounded-lg text-xs font-medium text-gray-500 hover:text-gray-300 transition-all">
+                Mes
+            </button>
+<button class="flex-1 py-2 px-3 rounded-lg text-xs font-medium text-gray-500 hover:text-gray-300 transition-all">
+                Personalizado
+            </button>
+</div>
+</header>
+<main class="flex-1 px-5 pt-6 pb-24 space-y-4">
+<div class="bg-surface-dark rounded-xl border border-primary/20 overflow-hidden relative group transition-all duration-300 shadow-[0_0_15px_rgba(19,236,91,0.05)]">
+<div class="p-4 relative z-10">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-full">
+<span class="material-icons text-primary text-xl">check_circle</span>
+</div>
+<div>
+<h3 class="font-bold text-white text-base">Jueves, 24 Oct</h3>
+<p class="text-xs text-gray-400">14:30 PM • Completado</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-primary font-bold text-lg">€32.50</span>
+<div class="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded text-[10px] text-primary font-medium mt-1 border border-primary/20">
+<span class="material-icons text-[10px]">bolt</span>
+                            Simbiosis 4.2
+                        </div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 border-t border-white/5 mt-2">
+<div class="text-center">
+<span class="block text-lg font-semibold text-white">4</span>
+<span class="text-[10px] uppercase tracking-wider text-gray-500">Pedidos</span>
+</div>
+<div class="text-center border-l border-white/5">
+<span class="block text-lg font-semibold text-white">12.5</span>
+<span class="text-[10px] uppercase tracking-wider text-gray-500">km</span>
+</div>
+<div class="text-center border-l border-white/5">
+<span class="block text-lg font-semibold text-white">45m</span>
+<span class="text-[10px] uppercase tracking-wider text-gray-500">Tiempo</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-darker h-32 relative w-full border-t border-white/5 overflow-hidden">
+<div class="absolute inset-0 map-pattern"></div>
+<svg class="absolute inset-0 w-full h-full p-4" preserveAspectRatio="none" viewBox="0 0 100 50">
+<path d="M10,40 C30,40 30,10 50,25 S80,10 90,10" fill="none" stroke="#13ec5b" stroke-dasharray="4 2" stroke-width="2"></path>
+<circle cx="10" cy="40" fill="#13ec5b" r="3"></circle>
+<circle cx="90" cy="10" fill="#ffffff" r="3" stroke="#13ec5b" stroke-width="2"></circle>
+</svg>
+<div class="absolute bottom-2 right-2 bg-surface-darker/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] text-gray-400 border border-white/10">
+                    Ruta optimizada
+                </div>
+</div>
+</div>
+<div class="bg-surface-dark rounded-xl border border-white/5 overflow-hidden relative group active:scale-[0.98] transition-all duration-200">
+<div class="p-4 relative z-10">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-surface-darker p-2 rounded-full border border-white/5">
+<span class="material-icons text-gray-400 text-xl">history</span>
+</div>
+<div>
+<h3 class="font-bold text-white text-base">Miércoles, 23 Oct</h3>
+<p class="text-xs text-gray-400">18:15 PM • Completado</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-white font-bold text-lg">€28.00</span>
+<div class="flex items-center gap-1 bg-surface-darker px-2 py-0.5 rounded text-[10px] text-gray-500 font-medium mt-1 border border-white/5">
+<span class="material-icons text-[10px]">bolt</span>
+                            Simbiosis 3.6
+                        </div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-2">
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-400 text-sm">inventory_2</span>
+<span class="text-sm font-medium text-gray-300">3 <span class="text-[10px] text-gray-500">Peds</span></span>
+</div>
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-400 text-sm">near_me</span>
+<span class="text-sm font-medium text-gray-300">8.2 <span class="text-[10px] text-gray-500">km</span></span>
+</div>
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-400 text-sm">schedule</span>
+<span class="text-sm font-medium text-gray-300">32m</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark rounded-xl border border-white/5 overflow-hidden relative group active:scale-[0.98] transition-all duration-200">
+<div class="p-4 relative z-10">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-full">
+<span class="material-icons text-primary text-xl">check_circle</span>
+</div>
+<div>
+<h3 class="font-bold text-white text-base">Miércoles, 23 Oct</h3>
+<p class="text-xs text-gray-400">12:00 PM • Completado</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-primary font-bold text-lg">€45.20</span>
+<div class="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded text-[10px] text-primary font-medium mt-1 border border-primary/20">
+<span class="material-icons text-[10px]">bolt</span>
+                            Simbiosis 4.0
+                        </div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-2">
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-400 text-sm">inventory_2</span>
+<span class="text-sm font-medium text-gray-300">6 <span class="text-[10px] text-gray-500">Peds</span></span>
+</div>
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-400 text-sm">near_me</span>
+<span class="text-sm font-medium text-gray-300">18.5 <span class="text-[10px] text-gray-500">km</span></span>
+</div>
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-400 text-sm">schedule</span>
+<span class="text-sm font-medium text-gray-300">58m</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark rounded-xl border border-white/5 overflow-hidden relative group active:scale-[0.98] transition-all duration-200 opacity-60">
+<div class="p-4 relative z-10">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="bg-surface-darker p-2 rounded-full border border-white/5">
+<span class="material-icons text-gray-500 text-xl">cancel</span>
+</div>
+<div>
+<h3 class="font-bold text-gray-300 text-base">Martes, 22 Oct</h3>
+<p class="text-xs text-gray-500">09:10 AM • Cancelado</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-gray-500 font-bold text-lg">€0.00</span>
+<div class="flex items-center gap-1 bg-surface-darker px-2 py-0.5 rounded text-[10px] text-gray-600 font-medium mt-1 border border-white/5">
+<span class="material-icons text-[10px]">bolt</span>
+                            -
+                        </div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-2">
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-500 text-sm">inventory_2</span>
+<span class="text-sm font-medium text-gray-500">2 <span class="text-[10px]">Peds</span></span>
+</div>
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-500 text-sm">near_me</span>
+<span class="text-sm font-medium text-gray-500">0.5 <span class="text-[10px]">km</span></span>
+</div>
+<div class="flex items-center gap-1.5 justify-center bg-white/5 rounded py-2">
+<span class="material-icons text-gray-500 text-sm">schedule</span>
+<span class="text-sm font-medium text-gray-500">5m</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 w-full max-w-md bg-surface-dark/95 backdrop-blur-md border-t border-white/10 pb-6 pt-3 px-6 z-50">
+<div class="flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-gray-500 hover:text-white transition-colors">
+<span class="material-icons text-2xl">home</span>
+<span class="text-[10px] font-medium">Inicio</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-icons text-2xl">history</span>
+<span class="text-[10px] font-medium">Historial</span>
+</button>
+<div class="relative -top-6">
+<button class="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-[0_0_20px_rgba(19,236,91,0.4)] border-4 border-background-dark transform transition-transform hover:scale-105">
+<span class="material-icons text-background-dark text-3xl">qr_code_scanner</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-gray-500 hover:text-white transition-colors">
+<span class="material-icons text-2xl">account_balance_wallet</span>
+<span class="text-[10px] font-medium">Pagos</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-500 hover:text-white transition-colors">
+<span class="material-icons text-2xl">person</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</button>
+</div>
+</nav>
+</div>
+
+</body></html>

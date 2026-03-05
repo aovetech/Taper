@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rider Active Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216", // Deep forest green/black
+                        "surface-dark": "#162b1e", // Slightly lighter for cards
+                        "surface-darker": "#0a160e", // Darker for contrast
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px -3px rgba(19, 236, 91, 0.3)',
+                        'neon-strong': '0 0 20px -5px rgba(19, 236, 91, 0.6)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for map simulation and slider */
+        .map-pattern {
+            background-color: #102216;
+            background-image: 
+                radial-gradient(#1f3a28 1px, transparent 1px),
+                linear-gradient(#162b1e 1px, transparent 1px),
+                linear-gradient(90deg, #162b1e 1px, transparent 1px);
+            background-size: 20px 20px, 100px 100px, 100px 100px;
+            background-position: 0 0, 0 0, 0 0;
+        }
+        
+        /* Simulating the slide track */
+        .slider-thumb {
+            transition: all 0.3s ease;
+        }
+        
+        /* Map route simulation */
+        .map-route {
+            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+        }
+
+        /* Hide scrollbar for cleaner mobile look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 h-screen w-full overflow-hidden flex flex-col relative">
+<!-- Top Status Bar (Simbiosis Status) -->
+<div class="absolute top-0 left-0 right-0 z-20 px-4 pt-12 pb-4 bg-gradient-to-b from-background-dark/90 to-transparent">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3 bg-surface-dark/90 backdrop-blur-md px-4 py-2 rounded-full border border-primary/20 shadow-lg">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</div>
+<span class="text-sm font-semibold tracking-wide text-white">BATCH: 4 ORDERS</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="bg-surface-dark/90 backdrop-blur-md p-2 rounded-full border border-white/10">
+<span class="material-icons text-primary text-sm">signal_cellular_alt</span>
+</div>
+<div class="bg-surface-dark/90 backdrop-blur-md h-10 w-10 flex items-center justify-center rounded-full border border-white/10 overflow-hidden">
+<img alt="Rider Profile" class="h-full w-full object-cover" data-alt="Rider profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtjM2LPY9-YXIi-1_kSV5vg0IdYbZo65MynHuJq0B5njuwecr2P7DAyAqLEmgdOg0qi4OH5c1mk_4CQZ9SXjw5sk2M1nQAwHZNDom1lwCqXIGcNsDCIbHHq7ENhIszCZ4A2sM_6nEe1uqjyv5_rsst9pr0bOjMrrFbCMzFIsRzD1Twqec-12eHBaOLyRlFN8vjAS-C5mX_rK8HdsQxuZlEU1-uNOA_0JZW-TePSJfPrdiDDSyz7W4mHrosMS6rzM-tbVPwwVNm-55M"/>
+</div>
+</div>
+</div>
+<!-- Secondary Status Info -->
+<div class="mt-4 flex space-x-2 overflow-x-auto pb-2 pl-1">
+<div class="bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/5 flex items-center space-x-2 whitespace-nowrap">
+<span class="text-xs text-gray-400 uppercase tracking-wider">Earnings</span>
+<span class="text-primary font-bold font-mono">$42.50</span>
+</div>
+<div class="bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-white/5 flex items-center space-x-2 whitespace-nowrap">
+<span class="text-xs text-gray-400 uppercase tracking-wider">On Time</span>
+<span class="text-white font-bold font-mono">98%</span>
+</div>
+</div>
+</div>
+<!-- Map Container (Middle Section) -->
+<div class="flex-grow w-full relative h-full map-pattern overflow-hidden">
+<!-- Simulated Map Elements -->
+<!-- Map Image Fallback/Texture -->
+<div class="absolute inset-0 opacity-40 mix-blend-overlay pointer-events-none" data-alt="Dark abstract city map texture" data-location="City Map" style="background-image: url('https://placeholder.pics/svg/300'); background-size: cover; background-position: center;">
+</div>
+<!-- Route Polyline (SVG Overlay) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" style="transform: scale(1.5);">
+<path class="map-route opacity-80" d="M-50 400 Q 150 450, 180 300 T 350 200" fill="none" stroke="#3b82f6" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
+<path class="animate-pulse opacity-100" d="M-50 400 Q 150 450, 180 300 T 350 200" fill="none" stroke="#60a5fa" stroke-dasharray="10,5" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<!-- Current Location Marker (Rider) -->
+<div class="absolute top-[60%] left-[30%] -translate-x-1/2 -translate-y-1/2 z-10">
+<div class="relative">
+<div class="absolute -inset-4 bg-primary/20 rounded-full animate-ping"></div>
+<div class="relative bg-background-dark border-2 border-primary rounded-full p-1.5 shadow-neon">
+<span class="material-icons text-primary text-xl rotate-45 transform">navigation</span>
+</div>
+</div>
+</div>
+<!-- Destination Marker (Stop) -->
+<div class="absolute top-[35%] right-[20%] -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center">
+<div class="bg-white text-black text-xs font-bold px-2 py-0.5 rounded mb-1 shadow-lg">Next Stop</div>
+<div class="text-blue-500 drop-shadow-[0_0_10px_rgba(59,130,246,0.8)]">
+<span class="material-icons text-4xl">location_on</span>
+</div>
+<div class="w-2 h-1 bg-black/50 blur-[2px] rounded-full mt-[-4px]"></div>
+</div>
+<!-- Emergency Floating Action Button -->
+<button class="absolute right-4 bottom-[40%] bg-red-600 hover:bg-red-500 text-white rounded-full p-4 shadow-lg shadow-red-900/50 flex items-center justify-center z-20 group transition-all duration-300 active:scale-95">
+<span class="material-icons text-2xl group-hover:animate-pulse">warning</span>
+</button>
+</div>
+<!-- Bottom Sheet (Current Task) -->
+<div class="absolute bottom-0 left-0 right-0 z-30 bg-surface-dark rounded-t-3xl border-t border-white/10 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.8)] px-5 pt-2 pb-6 flex flex-col max-h-[45%] h-auto">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center py-2 mb-2">
+<div class="w-12 h-1.5 bg-white/20 rounded-full"></div>
+</div>
+<!-- Task Header: Type & Time -->
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-bold bg-primary/20 text-primary uppercase tracking-wider mb-1 w-max border border-primary/30">
+                    Pickup
+                </span>
+<h2 class="text-2xl font-bold text-white leading-tight">Joe's Pizza</h2>
+</div>
+<div class="flex flex-col items-end text-right">
+<div class="text-3xl font-mono font-bold text-white tracking-tighter">4<span class="text-lg text-gray-400 ml-0.5">min</span></div>
+<div class="text-xs text-gray-400">ETA 12:42 PM</div>
+</div>
+</div>
+<!-- Address & Details -->
+<div class="flex items-start space-x-3 mb-6">
+<div class="mt-1 bg-white/10 p-1.5 rounded-lg">
+<span class="material-icons text-gray-300 text-lg">place</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-200 font-medium text-lg leading-snug">123 Main St, Apt 4B</p>
+<div class="flex items-center text-sm text-gray-400 mt-1 space-x-3">
+<span class="flex items-center"><span class="material-icons text-xs mr-1">straighten</span> 1.2km</span>
+<span class="w-1 h-1 bg-gray-600 rounded-full"></span>
+<span class="flex items-center text-gray-300 font-mono">Order #8821</span>
+</div>
+</div>
+<button class="bg-white/10 hover:bg-white/20 p-2.5 rounded-xl transition-colors border border-white/5">
+<span class="material-icons text-primary">phone</span>
+</button>
+</div>
+<!-- Order Items Preview (Compact) -->
+<div class="flex space-x-3 mb-6 overflow-x-auto pb-2">
+<div class="flex-none bg-surface-darker p-2 rounded-lg border border-white/5 w-16 h-16 flex items-center justify-center relative">
+<img alt="Pizza slice" class="w-full h-full object-cover rounded opacity-80" data-alt="Close up of a pizza" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVVsyS60OFKX2vN9NOf5E6I_iwNApWaf9a5iSiksZOQoVoZTEj1y4RsdBHHomgGC6wiJ5je-NiQrE2FRpBX84FsnbM2S8KrYW_g45tUodMDgaAA2mim3kAKgQhCDT9oLsZsohWFKTWA5nlSCN7b1gfnOMsKKX6gc8vEfyEZxUQRD8_jQeDzjcjL9u7IwXSCR964UE8MIPXEAQBSRcLDAJnIxq-LLPNNOsBXu9-sBhNHwZwm6UnVQ_0rl0tpyQfc91_12lMMOUfcipf"/>
+<div class="absolute bottom-0 right-0 bg-black text-white text-[10px] px-1 rounded-tl">x1</div>
+</div>
+<div class="flex-none bg-surface-darker p-2 rounded-lg border border-white/5 w-16 h-16 flex items-center justify-center relative">
+<img alt="French fries" class="w-full h-full object-cover rounded opacity-80" data-alt="French fries in a container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo2TAtkVBK5Jc_APMidSZBS2u-MJcDFhEuhmlSrWTesSN_0e1OscPRJizvQjoQIlxXuSrI9EC6iYpbdQrm2T8aHLKRswNQ03vuxjxiquC-3JgUVhk8Jd3q7EdA90v5bFsmOypudq_Rf81zogd4AquoA4bI0cgFjVUlowmJPdf5_mmuNEtmS5vTeYZQW2hw3A5Hl7wOPoG4K9xt4sFpTPP60oGaoM2fbAHB4TOsPNqIAWs77n0PO5oWWcxoP63yWnXCbRzbDLOZNmL_"/>
+<div class="absolute bottom-0 right-0 bg-black text-white text-[10px] px-1 rounded-tl">x2</div>
+</div>
+<div class="flex-none flex flex-col justify-center px-3 bg-surface-darker rounded-lg border border-white/5 h-16">
+<span class="text-xs text-gray-400">Total Items</span>
+<span class="text-lg font-bold text-white">3</span>
+</div>
+</div>
+<!-- Swipe to Confirm Slider -->
+<div class="relative w-full h-16 bg-surface-darker rounded-full border border-primary/20 overflow-hidden flex items-center group cursor-pointer shadow-inner mt-auto">
+<!-- Background Text -->
+<div class="absolute inset-0 flex items-center justify-center z-0">
+<span class="text-primary/40 font-bold uppercase tracking-widest text-sm animate-pulse">Swipe to Arrive</span>
+<span class="material-icons text-primary/40 text-sm ml-1 animate-pulse">chevron_right</span>
+<span class="material-icons text-primary/40 text-sm -ml-1 animate-pulse" style="animation-delay: 0.1s">chevron_right</span>
+<span class="material-icons text-primary/40 text-sm -ml-1 animate-pulse" style="animation-delay: 0.2s">chevron_right</span>
+</div>
+<!-- Draggable Thumb -->
+<div class="slider-thumb h-14 w-14 bg-primary rounded-full ml-1 z-10 flex items-center justify-center shadow-neon hover:scale-105 active:scale-95 cursor-grab">
+<span class="material-icons text-background-dark text-2xl font-bold">arrow_forward</span>
+</div>
+<!-- Progress Fill Simulation (for visual effect) -->
+<div class="absolute left-0 top-0 bottom-0 w-8 bg-primary/20 rounded-l-full"></div>
+</div>
+</div>
+</body></html>

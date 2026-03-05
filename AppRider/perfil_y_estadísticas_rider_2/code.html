@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Perfil Rider - Tupper</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "primary-dark": "#0fb847",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-dark": "#1a3322",
+                        "surface-darker": "#142b1d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal scroll areas */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen antialiased selection:bg-primary selection:text-background-dark overflow-hidden flex flex-col items-center justify-center">
+<!-- Mobile Container -->
+<div class="w-full max-w-md h-full min-h-screen relative flex flex-col bg-background-light dark:bg-background-dark shadow-2xl overflow-y-auto hide-scrollbar">
+<!-- Header / Profile Section -->
+<header class="pt-12 pb-6 px-6 flex flex-col items-center relative z-10">
+<div class="absolute top-0 inset-x-0 h-48 bg-gradient-to-b from-primary/5 to-transparent -z-10 pointer-events-none"></div>
+<div class="relative mb-4 group cursor-pointer">
+<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-primary to-primary/20 shadow-[0_0_20px_rgba(19,236,91,0.3)]">
+<img alt="Foto de perfil del repartidor con casco" class="w-full h-full object-cover rounded-full border-4 border-background-dark" data-alt="Close up portrait of a confident delivery rider wearing a helmet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPrvLHB5K2ubfvfm8hKzT29YyTQ5AMc3PtqqnfFWLmsogkP24APzkAmpHFii5JXSIsiyrabtloLG7mUlkaAzo2iAOPlZaTwgaVxa11epT8W9DdBP72nfi-V_nVkWy6plGDtf_vEA82WotoKyZ5mcdndg__7umxWreH9ytjKKxNNdYARrDpU_Qzx4NXipsrMkqG4j_Bss21YEPBRbmlus_vRrso0LMN4u5z5KCmbbLe8sb-vL0dtj1Lni3XdOiB1nwqYPbVryTzjN8a"/>
+</div>
+<div class="absolute bottom-1 right-1 w-6 h-6 bg-primary rounded-full border-4 border-background-dark flex items-center justify-center">
+<div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+</div>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-center">Carlos Rodríguez</h1>
+<div class="mt-2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-dark border border-white/5">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(19,236,91,0.8)]"></span>
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">En línea</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-5 pb-8 space-y-6">
+<!-- Primary Stat: Pedidos por Viaje -->
+<section class="bg-surface-dark rounded-xl p-5 border border-white/5 relative overflow-hidden">
+<div class="absolute right-0 top-0 p-3 opacity-10">
+<span class="material-icons text-6xl text-primary transform rotate-12">moped</span>
+</div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<div>
+<h2 class="text-sm text-gray-400 font-medium">Pedidos por Viaje</h2>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-4xl font-bold text-white">3.5</span>
+<span class="text-sm text-gray-500 font-medium">/ 3.8 Meta</span>
+</div>
+</div>
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-icons text-primary">trending_up</span>
+</div>
+</div>
+<!-- Custom Progress Bar -->
+<div class="mt-4 relative z-10">
+<div class="flex justify-between text-xs text-gray-500 mb-1">
+<span>Eficiencia actual</span>
+<span class="text-primary font-semibold">92%</span>
+</div>
+<div class="h-2 w-full bg-black/40 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[92%] shadow-[0_0_10px_rgba(19,236,91,0.5)] relative">
+<!-- Shine effect -->
+<div class="absolute top-0 bottom-0 right-0 w-full bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 opacity-50"></div>
+</div>
+</div>
+<p class="text-xs text-gray-400 mt-2">
+                        Estás a <span class="text-white font-semibold">0.3</span> puntos del objetivo de bonificación.
+                    </p>
+</div>
+</section>
+<!-- Secondary Stats Grid -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Total Deliveries -->
+<div class="bg-surface-dark rounded-xl p-4 border border-white/5 flex flex-col justify-between">
+<div class="bg-surface-darker w-10 h-10 rounded-full flex items-center justify-center mb-3">
+<span class="material-icons text-primary/80 text-xl">inventory_2</span>
+</div>
+<div>
+<span class="text-2xl font-bold text-white block">1,240</span>
+<span class="text-xs text-gray-400">Total Entregas</span>
+</div>
+</div>
+<!-- Km Traveled -->
+<div class="bg-surface-dark rounded-xl p-4 border border-white/5 flex flex-col justify-between">
+<div class="bg-surface-darker w-10 h-10 rounded-full flex items-center justify-center mb-3">
+<span class="material-icons text-primary/80 text-xl">near_me</span>
+</div>
+<div>
+<span class="text-2xl font-bold text-white block">450 <span class="text-sm font-normal text-gray-500">km</span></span>
+<span class="text-xs text-gray-400">Distancia Total</span>
+</div>
+</div>
+</div>
+<!-- Weekly Activity Chart -->
+<section class="bg-surface-dark rounded-xl p-5 border border-white/5">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-sm font-semibold text-gray-200">Actividad (7 días)</h3>
+<span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded-md font-medium">+12% vs semana pasada</span>
+</div>
+<div class="flex items-end justify-between h-32 gap-2">
+<!-- Day 1 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-darker rounded-t-lg relative h-full flex items-end overflow-hidden group-hover:bg-surface-darker/80 transition-colors">
+<div class="w-full bg-gray-600/30 h-[40%] rounded-t-lg"></div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium">L</span>
+</div>
+<!-- Day 2 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-darker rounded-t-lg relative h-full flex items-end overflow-hidden group-hover:bg-surface-darker/80 transition-colors">
+<div class="w-full bg-gray-600/30 h-[65%] rounded-t-lg"></div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium">M</span>
+</div>
+<!-- Day 3 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-darker rounded-t-lg relative h-full flex items-end overflow-hidden group-hover:bg-surface-darker/80 transition-colors">
+<div class="w-full bg-gray-600/30 h-[50%] rounded-t-lg"></div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium">X</span>
+</div>
+<!-- Day 4 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-darker rounded-t-lg relative h-full flex items-end overflow-hidden group-hover:bg-surface-darker/80 transition-colors">
+<div class="w-full bg-gray-600/30 h-[80%] rounded-t-lg"></div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium">J</span>
+</div>
+<!-- Day 5 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-darker rounded-t-lg relative h-full flex items-end overflow-hidden group-hover:bg-surface-darker/80 transition-colors">
+<div class="w-full bg-primary/30 h-[30%] rounded-t-lg"></div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium">V</span>
+</div>
+<!-- Day 6 -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-darker rounded-t-lg relative h-full flex items-end overflow-hidden group-hover:bg-surface-darker/80 transition-colors">
+<div class="w-full bg-gray-600/30 h-[90%] rounded-t-lg"></div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium">S</span>
+</div>
+<!-- Day 7 (Today) -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-darker rounded-t-lg relative h-full flex items-end overflow-hidden group-hover:bg-surface-darker/80 transition-colors">
+<div class="w-full bg-primary h-[75%] rounded-t-lg shadow-[0_0_15px_rgba(19,236,91,0.4)]"></div>
+</div>
+<span class="text-[10px] text-primary font-bold">D</span>
+</div>
+</div>
+</section>
+<!-- Achievements: Logros de Simbiosis -->
+<section>
+<div class="flex justify-between items-center px-1 mb-4">
+<h3 class="text-sm font-semibold text-gray-200">Logros de Simbiosis</h3>
+<button class="text-xs text-primary hover:text-primary-dark transition-colors">Ver todos</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 -mx-5 px-5">
+<!-- Achievement 1: Unlocked -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-20">
+<div class="w-16 h-16 rounded-full bg-surface-dark border-2 border-primary/50 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors"></div>
+<span class="material-icons text-primary text-2xl">bolt</span>
+</div>
+<span class="text-[10px] text-center text-gray-300 font-medium leading-tight">Rápido como rayo</span>
+</div>
+<!-- Achievement 2: Unlocked -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-20">
+<div class="w-16 h-16 rounded-full bg-surface-dark border-2 border-primary/50 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors"></div>
+<span class="material-icons text-primary text-2xl">star</span>
+</div>
+<span class="text-[10px] text-center text-gray-300 font-medium leading-tight">5 Estrellas</span>
+</div>
+<!-- Achievement 3: Locked -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-20 opacity-50 grayscale">
+<div class="w-16 h-16 rounded-full bg-surface-dark border-2 border-gray-700 flex items-center justify-center relative overflow-hidden">
+<span class="material-icons text-gray-500 text-2xl">workspace_premium</span>
+</div>
+<span class="text-[10px] text-center text-gray-400 font-medium leading-tight">Veterano</span>
+</div>
+<!-- Achievement 4: Locked -->
+<div class="flex-shrink-0 flex flex-col items-center gap-2 w-20 opacity-50 grayscale">
+<div class="w-16 h-16 rounded-full bg-surface-dark border-2 border-gray-700 flex items-center justify-center relative overflow-hidden">
+<span class="material-icons text-gray-500 text-2xl">eco</span>
+</div>
+<span class="text-[10px] text-center text-gray-400 font-medium leading-tight">Eco Rider</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Actions -->
+<footer class="p-6 mt-auto">
+<button class="w-full py-4 rounded-xl text-sm font-medium text-gray-500 hover:text-gray-300 hover:bg-white/5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gray-700">
+                Cerrar Sesión
+            </button>
+<p class="text-center text-[10px] text-gray-700 mt-4">
+                Tupper Rider App v2.4.1 (Build 890)
+            </p>
+</footer>
+</div>
+</body></html>

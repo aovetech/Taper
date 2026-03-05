@@ -1,0 +1,329 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [postgis]
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum UserRole {
+  ADMIN
+  CLIENT
+  RIDER
+  RESTAURANT
+}
+
+enum OrderStatus {
+  PENDING
+  PREPARING
+  READY_FOR_PICKUP
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+enum RestaurantStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum BatchStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+// ============================================
+// MODELS
+// ============================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      UserRole
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  orders     Order[]         @relation("UserOrders")
+  restaurant Restaurant?     @relation("RestaurantOwner")
+  deliveries Order[]         @relation("RiderDeliveries")
+  cart       Cart?
+  batches        DeliveryBatch[]  @relation("RiderBatches")
+  shifts         RiderShift[]     @relation("RiderShifts")
+  reviews        Review[]
+  supportTickets SupportTicket[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model Restaurant {
+  id            String           @id @default(cuid())
+  name          String
+  slug          String           @unique
+  googlePlaceId String?          @unique // Google Places ID for import tracking
+  description   String?
+  address       String
+  phone         String
+  imageUrl      String?
+  isActive      Boolean          @default(true)
+  status        RestaurantStatus @default(DRAFT)
+  isVerified    Boolean          @default(false)
+  coverVideoUrl String?
+  categories    String[]         @default([]) // Multi-tag support using PostgreSQL arrays
+  promoImages   String[]         @default([]) // Promotional banner images
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  // CRITICAL: Geospatial field using PostGIS
+  // This stores the restaurant location as a Point geometry with SRID 4326 (WGS84)
+  // SRID 4326 is the standard for GPS coordinates (latitude/longitude)
+  location Unsupported("geometry(Point, 4326)")
+
+  // Relations
+  ownerId  String    @unique
+  owner    User      @relation("RestaurantOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  products       Product[]
+  orders         Order[]
+  reviews        Review[]
+  supportTickets SupportTicket[]
+
+  @@index([slug])
+  @@index([isActive])
+  @@index([status])
+  @@index([googlePlaceId])
+  // PostGIS spatial index for efficient geospatial queries
+  @@index([location], type: Gist)
+  @@map("restaurants")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  imageUrl    String?
+  isAvailable Boolean  @default(true)
+  category    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  orderItems   OrderItem[]
+  cartItems    CartItem[]
+
+  // Offers & Bundles
+  isFeatured    Boolean  @default(false)
+  discountPrice Decimal? @db.Decimal(10, 2)
+  isBundle      Boolean  @default(false)
+
+  // Bundle Relations
+  bundleItems   Product[] @relation("ProductBundles")
+  partOfBundles Product[] @relation("ProductBundles")
+
+  @@index([restaurantId])
+  @@index([isAvailable])
+  @@index([isFeatured])
+  @@map("products")
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  status          OrderStatus @default(PENDING)
+  subtotal        Decimal     @default(0) @db.Decimal(10, 2)
+  deliveryFee     Decimal     @default(0) @db.Decimal(10, 2)
+  serviceFee      Decimal     @default(0) @db.Decimal(10, 2)
+  riderTip        Decimal     @default(0) @db.Decimal(10, 2)
+  totalAmount     Decimal     @db.Decimal(10, 2)
+  deliveryAddress String
+  deliveryNotes   String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  // Timestamps for SLA tracking
+  readyAt     DateTime?
+  pickedUpAt  DateTime?
+  deliveredAt DateTime?
+
+  // Delay & Feedback
+  delayMessage       String?
+  isDelayed          Boolean   @default(false)
+  delayedAlertSentAt DateTime? // Client-side delay alert timestamp
+  riderAtDoorAt      DateTime? // Rider signals arrival at customer door
+
+  // Archiving
+  isArchived Boolean @default(false) // Hidden from Kanban board
+
+  // Relations
+  customerId   String
+  customer     User           @relation("UserOrders", fields: [customerId], references: [id])
+  restaurantId String
+  restaurant   Restaurant     @relation(fields: [restaurantId], references: [id])
+  riderId      String?
+  rider        User?          @relation("RiderDeliveries", fields: [riderId], references: [id])
+  batchId      String?
+  batch        DeliveryBatch? @relation(fields: [batchId], references: [id])
+  items        OrderItem[]
+  review       Review?
+
+  @@index([customerId])
+  @@index([restaurantId])
+  @@index([riderId])
+  @@index([batchId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id       String  @id @default(cuid())
+  quantity Int
+  price    Decimal @db.Decimal(10, 2)
+  notes    String?
+
+  // Relations
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Cart {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  userId String     @unique
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items  CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id       String @id @default(cuid())
+  quantity Int    @default(1)
+
+  // Relations
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, productId]) // Prevent duplicate items in same cart
+  @@index([cartId])
+  @@index([productId])
+  @@map("cart_items")
+}
+
+model DeliveryBatch {
+  id          String      @id @default(cuid())
+  status      BatchStatus @default(ACTIVE)
+  startedAt   DateTime    @default(now())
+  completedAt DateTime?
+
+  // Relations
+  riderId String
+  rider   User    @relation("RiderBatches", fields: [riderId], references: [id])
+  orders  Order[]
+
+  @@index([riderId])
+  @@index([status])
+  @@map("delivery_batches")
+}
+
+model RiderShift {
+  id        String  @id @default(cuid())
+  dayOfWeek Int // 0=Sunday, 1=Monday, ..., 6=Saturday
+  startHour Int // 0-23
+  endHour   Int // 0-23
+  isActive  Boolean @default(true)
+
+  // Relations
+  riderId String
+  rider   User   @relation("RiderShifts", fields: [riderId], references: [id])
+
+  @@index([riderId])
+  @@index([dayOfWeek])
+  @@map("rider_shifts")
+}
+
+// ============================================
+// REVIEWS
+// ============================================
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int // 1-5
+  comment   String?
+  createdAt DateTime @default(now())
+
+  // Relations
+  orderId      String     @unique
+  order        Order      @relation(fields: [orderId], references: [id])
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  clientId     String
+  client       User       @relation(fields: [clientId], references: [id])
+
+  @@index([restaurantId])
+  @@index([clientId])
+  @@map("reviews")
+}
+
+// ============================================
+// SUPPORT
+// ============================================
+
+model SupportTicket {
+  id        String       @id @default(cuid())
+  subject   String
+  message   String
+  category  String
+  status    TicketStatus @default(OPEN)
+  response  String?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  // Relations
+  userId       String
+  user         User         @relation(fields: [userId], references: [id])
+  restaurantId String?
+  restaurant   Restaurant?  @relation(fields: [restaurantId], references: [id])
+
+  @@index([userId])
+  @@index([restaurantId])
+  @@index([status])
+  @@map("support_tickets")
+}

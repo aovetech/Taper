@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Force Rebuild */
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 15% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 12%;
+    --primary: 46 95% 50%;
+    --primary-foreground: 220 15% 12%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 12%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 46 95% 92%;
+    --accent-foreground: 46 95% 25%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 46 95% 50%;
+    --radius: 0.75rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 224 20% 6%;
+    --foreground: 0 0% 95%;
+    --card: 224 20% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 224 20% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 46 95% 55%;
+    --primary-foreground: 220 15% 10%;
+    --secondary: 224 14% 14%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 224 14% 14%;
+    --muted-foreground: 220 8% 55%;
+    --accent: 46 95% 15%;
+    --accent-foreground: 46 95% 80%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 224 14% 16%;
+    --input: 224 14% 16%;
+    --ring: 46 95% 55%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Smooth scroll snap for carousels */
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+  }
+
+  .snap-start {
+    scroll-snap-align: start;
+  }
+}
+
+/* ─── Rider Theme System ──────────────────────────────────── */
+/* Dark (default) */
+[data-rider-theme="dark"] {
+  --rider-bg: #102216;
+  --rider-surface: #1a3524;
+  --rider-surface-hover: #1e3d2a;
+  --rider-surface-alt: #183020;
+  --rider-surface-deep: #0a1810;
+  --rider-accent: #13ec5b;
+  --rider-accent-hover: #0fb847;
+  --rider-accent-muted: rgba(19, 236, 91, 0.1);
+  --rider-accent-border: rgba(19, 236, 91, 0.2);
+  --rider-text: #ffffff;
+  --rider-text-secondary: #9ca3af;
+  --rider-text-muted: #6b7280;
+  --rider-text-dim: #4b5563;
+  --rider-border: rgba(255, 255, 255, 0.05);
+  --rider-border-hover: rgba(255, 255, 255, 0.1);
+  --rider-overlay: rgba(0, 0, 0, 0.4);
+  --rider-overlay-deep: rgba(0, 0, 0, 0.2);
+  --rider-nav-bg: rgba(22, 43, 30, 0.95);
+  --rider-input-bg: #183020;
+  --rider-selection-bg: #13ec5b;
+  --rider-selection-text: #000000;
+  --rider-btn-text: #000000;
+  --rider-combo-text: #d8b4fe;
+}
+
+/* Light */
+[data-rider-theme="light"] {
+  --rider-bg: #FAFAFA;
+  --rider-surface: #BDD8C0;
+  --rider-surface-hover: #aecdb2;
+  --rider-surface-alt: #d4e8d6;
+  --rider-surface-deep: #f0f5f1;
+  --rider-accent: #2d8a4e;
+  --rider-accent-hover: #246e3e;
+  --rider-accent-muted: rgba(45, 138, 78, 0.12);
+  --rider-accent-border: rgba(45, 138, 78, 0.25);
+  --rider-text: #1a2e23;
+  --rider-text-secondary: #4a6352;
+  --rider-text-muted: #6b8574;
+  --rider-text-dim: #8fa89a;
+  --rider-border: rgba(0, 0, 0, 0.10);
+  --rider-border-hover: rgba(0, 0, 0, 0.18);
+  --rider-overlay: rgba(0, 0, 0, 0.06);
+  --rider-overlay-deep: rgba(0, 0, 0, 0.04);
+  --rider-nav-bg: rgba(189, 216, 192, 0.95);
+  --rider-input-bg: #d4e8d6;
+  --rider-selection-bg: #F0DC5B;
+  --rider-selection-text: #1a2e23;
+  --rider-btn-text: #ffffff;
+  --rider-combo-text: #7e22ce;
+}

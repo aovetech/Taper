@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Entrega y Firma</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#13ec5b",
+                "background-light": "#f6f8f6",
+                "background-dark": "#102216",
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for the signature canvas placeholder and slider */
+        .signature-grid {
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .dark .signature-grid {
+            background-image: radial-gradient(#374151 1px, transparent 1px);
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex justify-center selection:bg-primary selection:text-black">
+<!-- Mobile Container -->
+<div class="w-full max-w-md bg-background-light dark:bg-background-dark min-h-screen relative flex flex-col shadow-2xl overflow-hidden">
+<!-- Header -->
+<header class="pt-12 pb-4 px-6 flex items-center justify-between z-10 sticky top-0 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md">
+<button class="p-2 -ml-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons text-gray-800 dark:text-white">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-center flex-1 pr-8 text-gray-900 dark:text-white">Confirmar Entrega</h1>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto px-6 pb-32 space-y-6">
+<!-- Customer Info Card -->
+<section class="bg-white dark:bg-[#1A2F23] p-5 rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Juan Pérez</h2>
+<span class="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded mt-1 inline-block">#ORD-99281</span>
+</div>
+<div class="h-10 w-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+<span class="material-icons text-gray-500 dark:text-gray-400">person</span>
+</div>
+</div>
+<div class="flex items-start gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
+<span class="material-icons text-primary mt-0.5">place</span>
+<div>
+<p class="text-sm text-gray-600 dark:text-gray-300 font-medium">Av. Reforma 222, Juárez</p>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Cuauhtémoc, 06600 Ciudad de México, CDMX</p>
+</div>
+</div>
+</section>
+<!-- Order Items Checklist -->
+<section>
+<h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 ml-1">Artículos del Pedido</h3>
+<div class="space-y-3">
+<!-- Item 1 (Checked) -->
+<label class="flex items-center p-4 bg-white dark:bg-[#1A2F23] rounded-lg border border-primary/30 shadow-sm cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-[#233a2d]">
+<input checked="" class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary bg-gray-100 dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+<div class="ml-4 flex-1">
+<span class="block text-sm font-medium text-gray-900 dark:text-white">Tupper Set Básico</span>
+<span class="block text-xs text-gray-500 dark:text-gray-400">x1 Unidad • Rojo</span>
+</div>
+</label>
+<!-- Item 2 (Unchecked) -->
+<label class="flex items-center p-4 bg-white dark:bg-[#1A2F23] rounded-lg border border-transparent shadow-sm cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-[#233a2d]">
+<input class="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary bg-gray-100 dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+<div class="ml-4 flex-1">
+<span class="block text-sm font-medium text-gray-900 dark:text-white">Botella Eco 1L</span>
+<span class="block text-xs text-gray-500 dark:text-gray-400">x2 Unidades • Azul Marino</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Photo Evidence -->
+<section class="grid grid-cols-1 gap-4">
+<button class="w-full py-4 px-6 bg-white dark:bg-[#1A2F23] border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg flex flex-col items-center justify-center gap-2 group hover:border-primary transition-colors">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-black transition-colors text-primary">
+<span class="material-icons">add_a_photo</span>
+</div>
+<span class="font-medium text-sm text-gray-600 dark:text-gray-300">Añadir Foto de Entrega</span>
+</button>
+</section>
+<!-- Signature Pad -->
+<section>
+<div class="flex justify-between items-end mb-3 ml-1 mr-1">
+<h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Firma Digital</h3>
+<button class="text-xs font-medium text-red-500 hover:text-red-600 flex items-center gap-1">
+<span class="material-icons text-[14px]">refresh</span> Limpiar firma
+                     </button>
+</div>
+<div class="relative bg-white dark:bg-[#e0e0e0] h-48 rounded-lg shadow-inner border border-gray-200 dark:border-gray-600 overflow-hidden signature-grid">
+<!-- Placeholder Text -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="text-gray-400 text-sm font-medium opacity-50">Firma del cliente aquí</span>
+</div>
+<!-- Simulated Signature Path (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 400 200">
+<path class="opacity-80" d="M 50 100 Q 80 50 120 100 T 200 80 T 280 120 T 350 90" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+</div>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-2 text-center">Certifico que he recibido los productos en buen estado.</p>
+</section>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="absolute bottom-0 left-0 w-full bg-white dark:bg-[#102216]/95 backdrop-blur-lg border-t border-gray-100 dark:border-gray-800 p-6 pb-8 z-20">
+<!-- Slide to Complete -->
+<div class="relative h-14 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden select-none cursor-pointer group shadow-inner">
+<!-- Background Progress (Simulated) -->
+<div class="absolute inset-y-0 left-0 w-1/4 bg-primary/20"></div>
+<!-- Text Label -->
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">Deslizar para Finalizar</span>
+</div>
+<!-- Slider Handle -->
+<div class="absolute top-1 bottom-1 left-1 w-12 bg-primary rounded-full shadow-lg flex items-center justify-center cursor-grab active:cursor-grabbing transform translate-x-0 transition-transform">
+<span class="material-icons text-black font-bold">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

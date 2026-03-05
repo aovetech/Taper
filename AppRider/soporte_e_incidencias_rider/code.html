@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soporte e Incidencias Rider</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "primary-dark": "#0e4ac4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1a2233",
+                        "danger": "#ef4444",
+                        "warning": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark mode */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 h-screen flex flex-col overflow-hidden antialiased">
+<!-- Header -->
+<header class="flex-none px-4 pt-12 pb-4 bg-surface-dark/50 backdrop-blur-md sticky top-0 z-20 border-b border-gray-800">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<button class="p-2 rounded-full hover:bg-gray-800 transition-colors">
+<span class="material-icons text-gray-400">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-white">Centro de Ayuda</h1>
+</div>
+<button class="p-2 rounded-full hover:bg-gray-800 transition-colors relative group">
+<span class="material-icons text-gray-400 group-hover:text-primary transition-colors">history</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content: Scrollable Area -->
+<main class="flex-1 overflow-y-auto scrollbar-hide p-4 space-y-6 pb-32">
+<!-- Quick Actions Section -->
+<section>
+<h2 class="text-sm uppercase tracking-wider text-gray-400 font-semibold mb-3 ml-1">Reporte Rápido</h2>
+<div class="grid grid-cols-2 gap-3">
+<!-- Avería -->
+<button class="group relative flex flex-col items-center justify-center p-5 rounded-xl bg-surface-dark border border-gray-700 hover:border-warning/50 hover:bg-warning/10 transition-all duration-200 shadow-sm active:scale-95">
+<div class="mb-3 p-3 rounded-full bg-gray-800 group-hover:bg-warning/20 transition-colors">
+<span class="material-icons text-3xl text-warning">build</span>
+</div>
+<span class="font-semibold text-sm text-gray-200 group-hover:text-warning">Pinchazo/Avería</span>
+</button>
+<!-- Cliente No Responde -->
+<button class="group relative flex flex-col items-center justify-center p-5 rounded-xl bg-surface-dark border border-gray-700 hover:border-primary/50 hover:bg-primary/10 transition-all duration-200 shadow-sm active:scale-95">
+<div class="mb-3 p-3 rounded-full bg-gray-800 group-hover:bg-primary/20 transition-colors">
+<span class="material-icons text-3xl text-primary-light dark:text-blue-400">person_off</span>
+</div>
+<span class="font-semibold text-sm text-gray-200 group-hover:text-primary-light dark:group-hover:text-blue-400">Cliente Ausente</span>
+</button>
+<!-- Dirección Incorrecta -->
+<button class="group relative flex flex-col items-center justify-center p-5 rounded-xl bg-surface-dark border border-gray-700 hover:border-warning/50 hover:bg-warning/10 transition-all duration-200 shadow-sm active:scale-95">
+<div class="mb-3 p-3 rounded-full bg-gray-800 group-hover:bg-warning/20 transition-colors">
+<span class="material-icons text-3xl text-warning">wrong_location</span>
+</div>
+<span class="font-semibold text-sm text-gray-200 group-hover:text-warning">Mala Dirección</span>
+</button>
+<!-- Accidente -->
+<button class="group relative flex flex-col items-center justify-center p-5 rounded-xl bg-surface-dark border border-gray-700 hover:border-danger/50 hover:bg-danger/10 transition-all duration-200 shadow-sm active:scale-95">
+<div class="mb-3 p-3 rounded-full bg-gray-800 group-hover:bg-danger/20 transition-colors">
+<span class="material-icons text-3xl text-danger">health_and_safety</span>
+</div>
+<span class="font-semibold text-sm text-gray-200 group-hover:text-danger">Accidente</span>
+</button>
+</div>
+</section>
+<!-- Detailed Report Section -->
+<section class="bg-surface-dark rounded-xl p-4 border border-gray-800">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-sm font-semibold text-gray-300">Detalles del Incidente</h2>
+<span class="text-xs text-gray-500">Opcional</span>
+</div>
+<div class="relative mb-3">
+<textarea class="w-full bg-background-dark border border-gray-700 rounded-lg p-3 text-sm text-gray-200 placeholder-gray-500 focus:ring-2 focus:ring-primary focus:border-transparent resize-none h-24" placeholder="Describe el problema brevemente..."></textarea>
+<button class="absolute bottom-2 right-2 p-1.5 rounded-md hover:bg-gray-700 text-gray-400 hover:text-white transition-colors">
+<span class="material-icons text-lg">mic</span>
+</button>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-3 border border-dashed border-gray-600 rounded-lg text-gray-400 hover:text-gray-200 hover:border-gray-500 hover:bg-background-dark transition-all">
+<span class="material-icons text-xl">add_a_photo</span>
+<span class="text-sm font-medium">Adjuntar Foto</span>
+</button>
+</section>
+<!-- Current Order Context (Optional but helpful context) -->
+<section class="bg-gray-800/40 rounded-xl p-3 border border-gray-800 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-gray-700 flex-shrink-0 overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-gray-800 to-gray-600" data-alt="Abstract map pattern representing order location"></div>
+<span class="material-icons absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-400 text-sm">local_mall</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs text-gray-400 mb-0.5">Pedido en curso</p>
+<p class="text-sm font-semibold text-gray-200 truncate">#8492 - 2x Ensalada César</p>
+</div>
+<span class="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">EST-12</span>
+</section>
+</main>
+<!-- Bottom Actions: Sticky Footer -->
+<footer class="fixed bottom-0 w-full bg-surface-dark border-t border-gray-800 p-4 space-y-3 pb-8 z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+<!-- Chat Button -->
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-[0.98]">
+<span class="material-icons">chat</span>
+<span>Chat con Soporte</span>
+</button>
+<!-- Emergency Button -->
+<button class="w-full flex items-center justify-between px-6 py-3.5 bg-danger/10 border border-danger/30 hover:bg-danger hover:text-white text-danger rounded-xl transition-all duration-300 group active:scale-[0.98]">
+<span class="material-icons animate-pulse group-hover:animate-none group-hover:text-white">sos</span>
+<span class="font-bold tracking-wide group-hover:text-white">LLAMADA DE ASISTENCIA</span>
+<span class="material-icons opacity-0 group-hover:opacity-100 transition-opacity group-hover:text-white">chevron_right</span>
+</button>
+</footer>
+</body></html>
